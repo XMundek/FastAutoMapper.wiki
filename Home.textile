@@ -17,5 +17,18 @@ Supported mapping types:
 -simple and enum to nullable
 -custom defined by user (with recurrence)
 
-***
+Performance:
+FastAutomapper is significantly faster that other mapping libraries (10 to 90 times!)
+For example compare tests with "Automapper":https://github.com/AutoMapper/AutoMapper:
+1) for 1000objects*	
+-FastAutomapper v.1.0.0	4msek
+-Automapper v.5.1.0	55msek
+-Automapper v.6.1.0	320msek
+2) for 1000000objects*	
+-FastAutomapper v.1.0.0	4550msek (4.5sek)
+-Automapper v.5.1.0	62360msek (62sek)
+-Automapper v.6.1.0	314560msek (314sek)
+*each object in test is class with deep structure (in summary about 800properties in 20 levels)
+
+
 
