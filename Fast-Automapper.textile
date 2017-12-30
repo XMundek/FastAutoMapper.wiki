@@ -30,5 +30,18 @@ For example compare tests with "Automapper":https://github.com/AutoMapper/AutoMa
 -Automapper v.6.1.0	314560msek (314sek)
 *each object in test is class with deep structure (in summary about 800properties in 20 levels)
 
+Examples:
+var mapper = new Moon.FastAutoMapper.Mapper();
+var result = mapper.Map<Client.Person,Server.Person>(source);
+//custom mapping
+Mapper.AddMapping<Client.Person, Server.Person>(
+  p => new Server.Person()
+       {
+         Id = Guid.NewGuid().ToString(),
+         GivenName = p.FirstName.ToUpper(),
+         Surname = p.Surname
+       }
+       );
+result = mapper.Map<Client.Person,Server.Person>(source);
 
-
+More examples in unit tests.
